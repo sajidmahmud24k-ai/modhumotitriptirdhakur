@@ -1,0 +1,5 @@
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.gal-pills .pill').forEach(b=>b.onclick=()=>{$$('.gal-pills .pill').forEach(x=>x.classList.toggle('on',x===b));$$('.gal-item').forEach(i=>i.classList.toggle('gone',b.dataset.f!=='all'&&i.dataset.c!==b.dataset.f&&i.dataset.c!=='all'))});
+const lb=$('#lb');if(lb){const im=$('img',lb),p=$('p',lb);$$('.gal-item').forEach(i=>i.onclick=()=>{im.src=$('img',i).src;p.textContent=$('img',i).alt;lb.hidden=false});lb.onclick=e=>{if(e.target!==im)lb.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true})}
+const tabs=$$('.auth-tabs button');const show=id=>tabs.forEach(b=>{b.classList.toggle('on',b.dataset.t===id);$('#'+b.dataset.t).hidden=b.dataset.t!==id});tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);history.replaceState(null,'',b.dataset.t==='signupForm'?'#signup':'#login')});if(tabs.length&&location.hash==='#signup')show('signupForm');
+if(location.hash&&$(location.hash))setTimeout(()=>$(location.hash).scrollIntoView({behavior:'smooth',block:'center'}),600)})();
